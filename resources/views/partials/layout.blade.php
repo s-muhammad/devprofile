@@ -1,14 +1,27 @@
 @php
     $isLanding = request()->path() === '/';
+    $homeUrl = url('/');
 
-    $landingNav = [
-        ['label' => 'خانه', 'href' => '#home', 'active' => true],
-        ['label' => 'خدمات', 'href' => '#services'],
-        ['label' => 'نمونه‌کارها', 'href' => '#portfolio'],
-        ['label' => 'مقالات', 'href' => '#blog'],
-        ['label' => 'درباره من', 'href' => '#about'],
-        ['label' => 'تماس', 'href' => '#contact'],
+    $activeKey = 'home';
+    if (! $isLanding) {
+        if (request()->is('services*')) {
+            $activeKey = 'services';
+        } elseif (request()->is('blog*')) {
+            $activeKey = 'blog';
+        }
+    }
+
+    $navLinks = [
+        ['key' => 'home', 'label' => 'خانه', 'href' => $isLanding ? '#home' : $homeUrl . '#home'],
+        ['key' => 'services', 'label' => 'خدمات', 'href' => $isLanding ? '#services' : $homeUrl . '#services'],
+        ['key' => 'portfolio', 'label' => 'نمونه‌کارها', 'href' => $isLanding ? '#portfolio' : $homeUrl . '#portfolio'],
+        ['key' => 'blog', 'label' => 'مقالات', 'href' => $isLanding ? '#blog' : url('/blog')],
+        ['key' => 'about', 'label' => 'درباره من', 'href' => $isLanding ? '#about' : $homeUrl . '#about'],
+        ['key' => 'contact', 'label' => 'تماس', 'href' => $isLanding ? '#contact' : $homeUrl . '#contact'],
     ];
+
+    $ctaHref = $isLanding ? '#contact' : $homeUrl . '#contact';
+    $brandHref = $isLanding ? '#home' : $homeUrl;
 @endphp
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
@@ -123,77 +136,47 @@
 <!-- HEADER -->
 <header id="siteHeader" class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-100 transition-shadow">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-        @if ($isLanding)
-            <a href="#home" class="flex items-center gap-2 font-extrabold text-brand-700 text-lg shrink-0 order-2 md:order-3" dir="ltr" aria-label="DevProfile">
-                @if (setting('site_logo'))
-                    <img src="{{ asset(setting('site_logo')) }}" alt="DevProfile" class="w-8 h-8 rounded-lg object-contain">
-                @else
-                    <span class="w-8 h-8 rounded-lg bg-brand-600 text-white grid place-items-center text-xs">&lt;/&gt;</span>
-                @endif
-                DevProfile
+        <a href="{{ $brandHref }}" class="flex items-center gap-2 font-extrabold text-brand-700 text-lg shrink-0 order-2 md:order-3" dir="ltr" aria-label="DevProfile">
+            @if (setting('site_logo'))
+                <img src="{{ asset(setting('site_logo')) }}" alt="DevProfile" class="w-8 h-8 rounded-lg object-contain">
+            @else
+                <span class="w-8 h-8 rounded-lg bg-brand-600 text-white grid place-items-center text-xs">&lt;/&gt;</span>
+            @endif
+            DevProfile
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-sm text-slate-500 order-3 md:order-2">
+            @foreach ($navLinks as $link)
+                <a href="{{ $link['href'] }}" @class([
+                    'text-brand-600 font-medium border-b-2 border-brand-600 pb-1' => $link['key'] === $activeKey,
+                    'hover:text-brand-600 transition-colors' => $link['key'] !== $activeKey,
+                ])>{{ $link['label'] }}</a>
+            @endforeach
+        </nav>
+
+        <div class="flex items-center gap-3 order-1">
+            <a href="{{ $ctaHref }}" class="hidden md:inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 transition text-white text-sm font-medium rounded-xl px-5 py-2.5 shadow-lg shadow-brand-500/30">
+                شروع همکاری
+                <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-
-            <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-sm text-slate-500 order-3 md:order-2">
-                @foreach ($landingNav as $link)
-                    <a href="{{ $link['href'] }}" @class([
-                        'text-brand-600 font-medium border-b-2 border-brand-600 pb-1' => ! empty($link['active']),
-                        'hover:text-brand-600 transition-colors' => empty($link['active']),
-                    ])>{{ $link['label'] }}</a>
-                @endforeach
-            </nav>
-
-            <div class="flex items-center gap-3 order-1">
-                <a href="#contact" class="hidden md:inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 transition text-white text-sm font-medium rounded-xl px-5 py-2.5 shadow-lg shadow-brand-500/30">
-                    شروع همکاری
-                    <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </a>
-                <button id="burgerBtn" class="burger md:hidden w-9 h-9 flex flex-col items-center justify-center gap-[5px] shrink-0" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">
-                    <span class="block w-5 h-[2px] bg-slate-700 rounded-full"></span>
-                    <span class="block w-5 h-[2px] bg-slate-700 rounded-full"></span>
-                    <span class="block w-5 h-[2px] bg-slate-700 rounded-full"></span>
-                </button>
-            </div>
-        @else
-            <a href="/" class="flex items-center gap-2.5 shrink-0">
-                <div class="w-9 h-9 rounded-xl bg-[var(--ink)] flex items-center justify-center relative">
-                    <img src="{{ asset(setting('site_logo')) }}" alt="">
-                </div>
-                <span class="font-extrabold text-lg">Dev<span class="text-[var(--accent)]">Profile</span></span>
-            </a>
-
-            <nav class="hidden md:flex items-center gap-10 text-sm font-medium text-[var(--muted)]">
-                <a href="{{ url('/') .  '#services'}}" class="nav-link hover:text-[var(--ink)] transition-colors py-1">خدمات</a>
-                <a href="{{ url('/') .  '#portfolio'}}" class="nav-link hover:text-[var(--ink)] transition-colors py-1">نمونه‌کارها</a>
-                <a href="{{ url('blog')}}" class="nav-link hover:text-[var(--ink)] transition-colors py-1">مقالات</a>
-            </nav>
-
-            <div class="flex items-center gap-3">
-                <a href="{{ url('/') .  '#contact'}}" class="hidden md:inline-block btn-primary text-white text-sm font-bold px-5 py-2.5 rounded-full">شروع همکاری</a>
-                <button id="burgerBtn" class="burger md:hidden w-9 h-9 flex flex-col items-center justify-center gap-[5px]" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">
-                    <span class="block w-5 h-[2px] bg-[var(--ink)] rounded-full"></span>
-                    <span class="block w-5 h-[2px] bg-[var(--ink)] rounded-full"></span>
-                    <span class="block w-5 h-[2px] bg-[var(--ink)] rounded-full"></span>
-                </button>
-            </div>
-        @endif
+            <button id="burgerBtn" class="burger md:hidden w-9 h-9 flex flex-col items-center justify-center gap-[5px] shrink-0" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">
+                <span class="block w-5 h-[2px] bg-slate-700 rounded-full"></span>
+                <span class="block w-5 h-[2px] bg-slate-700 rounded-full"></span>
+                <span class="block w-5 h-[2px] bg-slate-700 rounded-full"></span>
+            </button>
+        </div>
     </div>
 
     <div id="mobileMenu" class="md:hidden border-t border-slate-100 bg-white">
-        @if ($isLanding)
-            <nav class="flex flex-col px-4 py-4 gap-1 text-sm">
-                @foreach ($landingNav as $link)
-                    <a href="{{ $link['href'] }}" class="py-2.5 px-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-brand-600">{{ $link['label'] }}</a>
-                @endforeach
-                <a href="#contact" class="mt-2 text-center bg-brand-600 hover:bg-brand-700 text-white rounded-xl px-5 py-3 font-medium transition">شروع همکاری</a>
-            </nav>
-        @else
-            <nav class="flex flex-col px-6 py-4 gap-1 text-sm font-medium">
-                <a href="{{ url('/') .  '#services'}}" class="py-2.5 text-[var(--muted)] hover:text-[var(--ink)]">خدمات</a>
-                <a href="{{ url('/') .  '#portfolio'}}" class="py-2.5 text-[var(--ink)] hover:text-[var(--ink)]">نمونه‌کارها</a>
-                <a href="{{ url('/') .  '#blog'}}" class="py-2.5 text-[var(--muted)] hover:text-[var(--ink)]">مقالات</a>
-                <a href="{{ url('/') .  '#contact'}}" class="btn-primary text-white text-sm font-bold px-5 py-3 rounded-full text-center mt-2">شروع همکاری</a>
-            </nav>
-        @endif
+        <nav class="flex flex-col px-4 py-4 gap-1 text-sm">
+            @foreach ($navLinks as $link)
+                <a href="{{ $link['href'] }}" @class([
+                    'py-2.5 px-2 rounded-lg text-brand-600 bg-brand-50 font-medium' => $link['key'] === $activeKey,
+                    'py-2.5 px-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-brand-600' => $link['key'] !== $activeKey,
+                ])>{{ $link['label'] }}</a>
+            @endforeach
+            <a href="{{ $ctaHref }}" class="mt-2 text-center bg-brand-600 hover:bg-brand-700 text-white rounded-xl px-5 py-3 font-medium transition">شروع همکاری</a>
+        </nav>
     </div>
 </header>
 
@@ -241,7 +224,7 @@
             </div>
 
             <nav class="flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs">
-                @foreach ($landingNav as $link)
+                @foreach ($navLinks as $link)
                     <a href="{{ $link['href'] }}" class="hover:text-white transition-colors">{{ $link['label'] }}</a>
                 @endforeach
             </nav>

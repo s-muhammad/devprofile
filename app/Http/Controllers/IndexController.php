@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Blog;
 use App\Models\Comments;
 use App\Models\Projects;
+use App\Models\Service;
 use Illuminate\Http\Request;
 
 class IndexController extends Controller
@@ -19,7 +20,18 @@ class IndexController extends Controller
         }
         $otherProjects = $query->get();
         $projects = collect([$featured])->filter()->concat($otherProjects)->take(3);
-        return view('welcome', compact('projects', 'blogs'));
+        $services = Service::active()->ordered()->get();
+
+        return view('welcome', compact('projects', 'blogs', 'services'));
+    }
+
+    public function service(Service $service)
+    {
+        abort_unless($service->is_active, 404);
+
+        return view('services.show', [
+            'service' => $service,
+        ]);
     }
 
     public function blog()

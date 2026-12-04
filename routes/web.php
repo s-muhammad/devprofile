@@ -8,11 +8,13 @@ use App\Http\Controllers\Admin\ProjectsController;
 use App\Http\Controllers\Admin\SeoGraphController;
 use App\Http\Controllers\Admin\SeoKeywordController;
 use App\Http\Controllers\Admin\SeoTaskController;
+use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\IndexController;
 use App\Models\Blog;
+use App\Models\Service;
 use Illuminate\Support\Facades\Route;
 
 // SEO endpoints: generated from the current public content and host.
@@ -21,6 +23,13 @@ Route::get('/sitemap.xml', function () {
         ['loc' => url('/'), 'lastmod' => null, 'changefreq' => 'weekly', 'priority' => '1.0'],
         ['loc' => url('/blog'), 'lastmod' => null, 'changefreq' => 'daily', 'priority' => '0.8'],
     ])->concat(
+        Service::active()->ordered()->get()->map(fn (Service $service) => [
+            'loc' => $service->routeUrl(),
+            'lastmod' => $service->updated_at?->toAtomString(),
+            'changefreq' => 'monthly',
+            'priority' => '0.8',
+        ])
+    )->concat(
         Blog::published()->get()->map(fn (Blog $blog) => [
             'loc' => $blog->routeUrl(),
             'lastmod' => $blog->updated_at?->toAtomString(),
@@ -49,6 +58,7 @@ Route::get('/robots.txt', function () {
 })->name('robots');
 
 Route::get('/', [IndexController::class, 'index']);
+Route::get('services/{service}', [IndexController::class, 'service'])->name('services.show');
 Route::get('blog', [IndexController::class, 'blog']);
 Route::get('blog/load-more', [IndexController::class, 'blogLoadMore'])->name('blog.loadMore');
 Route::get('blog/{blog}', [IndexController::class, 'blogSingle'])->name('blog.single');
@@ -61,6 +71,8 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::patch('blog/{blog}/status', [BlogController::class, 'updateStatus'])->name('blog.status');
     Route::resource('projects', ProjectsController::class);
     Route::patch('projects/{project}/toggle-active', [ProjectsController::class, 'toggleActive'])->name('projects.toggleActive');
+    Route::resource('services', ServiceController::class)->except('show');
+    Route::patch('services/{service}/toggle-active', [ServiceController::class, 'toggleActive'])->name('services.toggleActive');
     Route::resource('comments', CommentsController::class)->only(['index', 'destroy', 'update']);
     Route::get('settings/index', [SettingsController::class, 'index'])->name('settings.index');
     Route::post('settings/update', [SettingsController::class, 'update'])->name('settings.update');

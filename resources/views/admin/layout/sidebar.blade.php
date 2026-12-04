@@ -1,65 +1,94 @@
 <aside id="sidebar"
-       class="fixed inset-y-0 right-0 w-64 bg-gradient-to-br from-gray-900 to-gray-800 text-white p-6 shadow-2xl z-50
-              md:relative md:block hidden transition-all duration-300 ease-in-out border-l border-gray-700/50">
-    <div class="flex items-center justify-center mb-10 pb-4 border-b border-gray-700">
-        <i class="fas fa-cube text-2xl ml-3 text-blue-400"></i>
-        <div class="text-3xl font-extrabold tracking-wide">
-            <a href="{{url('/')}}" target="_blank" class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-300
-             hover:from-blue-300 hover:to-blue-200 transition-colors duration-300">
+       class="fixed inset-y-0 right-0 z-50 hidden w-72 flex-col border-l border-slate-800/70 bg-slate-900 text-slate-300 shadow-2xl transition-all duration-300 ease-in-out md:relative md:flex">
+
+    {{-- برند --}}
+    <div class="flex shrink-0 items-center gap-3 border-b border-white/10 px-5 py-4">
+        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 shadow-lg shadow-indigo-900/40">
+            <i class="fas fa-cube text-lg text-white"></i>
+        </span>
+        <div class="min-w-0">
+            <a href="{{ url('/') }}" target="_blank"
+               class="block truncate text-base font-extrabold text-white transition-colors hover:text-indigo-200">
                 {{ setting('site_title') }}
             </a>
+            <span class="text-[10px] font-medium tracking-wide text-slate-400">پنل مدیریت</span>
         </div>
     </div>
-    <nav class="space-y-2.5">
+
+    {{-- منو --}}
+    <nav class="flex-1 px-3 py-3">
         @php
-            $links = [
+            $primaryLinks = [
                 'admin.' => ['label' => 'داشبورد', 'icon' => 'fas fa-chart-line'],
-                'admin.user.index' => ['label' => 'کاربران', 'icon' => 'fas fa-users'],
-                'admin.comments.index' => ['label' => 'نظرات', 'icon' => 'fas fa-file-alt'],
-                'admin.blog.index' => ['label' => 'مقالات', 'icon' => 'fas fa-newspaper'],
-                'admin.projects.index' => ['label' => 'پروژه ها', 'icon' => 'fas fa-handshake'],
+                'admin.user.index' => ['label' => 'کاربران', 'icon' => 'fas fa-users', 'match' => 'admin.user.*'],
+                'admin.comments.index' => ['label' => 'نظرات', 'icon' => 'fas fa-comments', 'match' => 'admin.comments.*'],
+                'admin.blog.index' => ['label' => 'مقالات', 'icon' => 'fas fa-newspaper', 'match' => 'admin.blog.*'],
+                'admin.projects.index' => ['label' => 'پروژه‌ها', 'icon' => 'fas fa-handshake', 'match' => 'admin.projects.*'],
+                'admin.services.index' => ['label' => 'خدمات', 'icon' => 'fas fa-layer-group', 'match' => 'admin.services.*'],
+            ];
+
+            $secondaryLinks = [
                 'admin.seo.keywords.index' => ['label' => 'سئو', 'icon' => 'fas fa-search', 'match' => 'admin.seo.*'],
-                'admin.settings.index' => ['label' => 'تنظیمات', 'icon' => 'fas fa-cog'],
+                'admin.settings.index' => ['label' => 'تنظیمات', 'icon' => 'fas fa-cog', 'match' => 'admin.settings.*'],
             ];
         @endphp
-        @foreach($links as $route => $data)
-            @php
-                $isActive = request()->routeIs($route)
-                    || (isset($data['match']) && request()->routeIs($data['match']));
-            @endphp
-            <a href="{{ route($route) }}"
-               class="flex items-center p-3 rounded-xl transition-all duration-200 ease-in-out group
-                      {{ $isActive
-                         ? 'bg-blue-600 shadow-md shadow-blue-500/50 text-white font-bold'
-                         : 'text-gray-300 hover:bg-gray-700 hover:text-white'
-                      }}">
-                <i class="{{ $data['icon'] }} text-lg ml-3 {{ $isActive ? 'text-white' : 'text-blue-400 group-hover:text-blue-300' }}
-                group-hover:scale-110 transition-transform"></i>
-                <span class="font-medium">{{ $data['label'] }}</span>
-                @if($isActive)
-                    <i class="fas fa-dot-circle text-xs mr-auto text-white"></i>
-                @endif
+
+        <p class="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">منوی اصلی</p>
+        <div class="space-y-0.5">
+            @foreach($primaryLinks as $route => $data)
+                @php
+                    $isActive = request()->routeIs($route)
+                        || (isset($data['match']) && request()->routeIs($data['match']));
+                @endphp
+                <a href="{{ route($route) }}"
+                   class="group relative flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium transition-all duration-200
+                          {{ $isActive
+                             ? 'bg-gradient-to-l from-indigo-500/25 to-blue-500/5 text-white'
+                             : 'text-slate-400 hover:bg-white/5 hover:text-white' }}">
+                    @if($isActive)
+                        <span class="absolute right-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-full bg-indigo-400"></span>
+                    @endif
+                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-transform duration-200 group-hover:scale-105
+                                 {{ $isActive ? 'bg-indigo-500/25 text-indigo-200' : 'bg-white/5 text-slate-400 group-hover:text-indigo-300' }}">
+                        <i class="{{ $data['icon'] }} text-sm"></i>
+                    </span>
+                    <span class="truncate">{{ $data['label'] }}</span>
+                </a>
+            @endforeach
+        </div>
+
+        <p class="mt-5 px-3 pb-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">ابزارها</p>
+        <div class="space-y-0.5">
+            @foreach($secondaryLinks as $route => $data)
+                @php
+                    $isActive = request()->routeIs($route)
+                        || (isset($data['match']) && request()->routeIs($data['match']));
+                @endphp
+                <a href="{{ route($route) }}"
+                   class="group relative flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium transition-all duration-200
+                          {{ $isActive
+                             ? 'bg-gradient-to-l from-indigo-500/25 to-blue-500/5 text-white'
+                             : 'text-slate-400 hover:bg-white/5 hover:text-white' }}">
+                    @if($isActive)
+                        <span class="absolute right-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-full bg-indigo-400"></span>
+                    @endif
+                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-transform duration-200 group-hover:scale-105
+                                 {{ $isActive ? 'bg-indigo-500/25 text-indigo-200' : 'bg-white/5 text-slate-400 group-hover:text-indigo-300' }}">
+                        <i class="{{ $data['icon'] }} text-sm"></i>
+                    </span>
+                    <span class="truncate">{{ $data['label'] }}</span>
+                </a>
+            @endforeach
+
+            <a href="{{ route('sitemap') }}" target="_blank" rel="noopener noreferrer"
+               class="group flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium text-slate-400 transition-all duration-200 hover:bg-white/5 hover:text-white">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/5 text-slate-400 transition-transform duration-200 group-hover:scale-105 group-hover:text-indigo-300">
+                    <i class="fas fa-sitemap text-sm"></i>
+                </span>
+                <span class="truncate">مشاهده سایت‌مپ</span>
+                <i class="fas fa-arrow-up-right-from-square mr-auto text-[10px] text-slate-500"></i>
             </a>
-        @endforeach
-        <a href="{{ route('sitemap') }}" target="_blank" rel="noopener noreferrer"
-           class="flex items-center p-3 rounded-xl transition-all duration-200 ease-in-out group
-                  text-gray-300 hover:bg-gray-700 hover:text-white">
-            <i class="fas fa-sitemap text-lg ml-3 text-blue-400 group-hover:text-blue-300
-                      group-hover:scale-110 transition-transform"></i>
-            <span class="font-medium">مشاهده سایت‌مپ</span>
-            <i class="fas fa-external-link-alt text-xs mr-auto text-gray-400"></i>
-        </a>
+        </div>
     </nav>
-    <div class="mt-8 pt-4 border-t border-gray-700">
-        <a href="#" onclick="document.getElementById('form').submit();"
-           class="flex items-center p-3 rounded-xl bg-red-700 hover:bg-red-600 transition-all duration-200 ease-in-out text-white font-bold
-            shadow-lg shadow-red-700/50 group w-full"
-        >
-            <i class="fas fa-sign-out-alt text-lg ml-3 group-hover:scale-110 transition-transform"></i>
-            <span class="font-medium">خروج از پنل</span>
-        </a>
-    </div>
-    <form action="{{route('logout')}}" method="post" id="form" style="display: none">
-        @csrf
-    </form>
+
 </aside>

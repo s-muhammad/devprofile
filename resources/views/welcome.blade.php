@@ -121,41 +121,54 @@
         </div>
     </section>
 
-    {{-- ============ SERVICES ============ --}}
-    <section id="services" class="py-12 md:py-16">
-        <div class="max-w-6xl mx-auto px-4 text-center">
-            <span class="reveal inline-block text-xs bg-brand-50 text-brand-600 rounded-md px-3 py-1">خدمات ما</span>
-            <h2 class="reveal mt-4 text-xl sm:text-2xl md:text-3xl font-extrabold" style="transition-delay: 60ms">راهکارهای کامل برای حضور حرفه‌ای در وب</h2>
-            <p class="reveal mt-3 text-xs sm:text-sm text-slate-500" style="transition-delay: 120ms">از طراحی سایت گرفته تا سئو و بهینه‌سازی، همه چیز برای رشد کسب‌وکار شما.</p>
+    {{-- ============ SERVICES (BENTO) ============ --}}
+    @php
+        $bentoLayout = $services->count() === 5;
+    @endphp
+    @if ($services->isNotEmpty())
+        <section id="services" class="py-12 md:py-16">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="reveal text-center">
+                    <span class="inline-block text-xs bg-brand-50 text-brand-600 rounded-md px-3 py-1">خدمات ما</span>
+                    <h2 class="mt-4 text-xl sm:text-2xl md:text-3xl font-extrabold">هر خدمت، یک مسیر روشن برای رشد</h2>
+                    <p class="mt-3 text-xs sm:text-sm text-slate-500">از طراحی سایت تا سئو و مشاوره فنی؛ روی هر کارت کلیک کنید و جزئیات کامل آن خدمت را ببینید.</p>
+                </div>
 
-            <div class="mt-8 md:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4 text-right">
-                <div class="reveal rounded-2xl border border-rose-100 bg-rose-50/50 p-5" style="transition-delay: 60ms">
-                    <div class="w-10 h-10 rounded-xl bg-rose-100 grid place-items-center text-rose-500">▤</div>
-                    <h3 class="mt-4 font-bold text-sm">مدیریت محتوا</h3>
-                    <p class="mt-2 text-xs text-slate-500 leading-6">راه‌اندازی و مدیریت سیستم مدیریت محتوای سایت شما.</p>
-                    <span class="mt-4 w-8 h-8 rounded-full border border-rose-200 text-rose-500 grid place-items-center">←</span>
+                <div class="mt-8 md:mt-10 grid grid-cols-1 gap-3 text-right md:gap-4 {{ $bentoLayout ? 'md:grid-cols-12' : 'sm:grid-cols-2 lg:grid-cols-3' }}">
+                    @foreach ($services as $service)
+                        <a href="{{ $service->routeUrl() }}"
+                           class="reveal group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-b from-[#fafbfc] to-[#f3f6f7] p-4 sm:p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-[0_24px_50px_-32px_rgba(15,23,42,.5)] {{ $bentoLayout ? ($loop->index === 0 ? 'md:col-span-5' : ($loop->index === 1 ? 'md:col-span-7' : 'md:col-span-4')) : '' }}"
+                           style="transition-delay: {{ 60 + $loop->index * 70 }}ms">
+                            <div class="flex items-center justify-center overflow-hidden rounded-xl {{ $bentoLayout && $loop->index < 2 ? 'h-44 sm:h-52' : 'h-36 sm:h-40' }}">
+                                <img src="{{ $service->imageUrl() }}"
+                                     alt="خدمت {{ $service->title }}"
+                                     loading="lazy" decoding="async"
+                                     class="h-full w-full max-w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.05]">
+                            </div>
+
+                            <div class="mt-4 flex-1 px-0.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>
+                                    <h3 class="text-base font-extrabold text-slate-900 transition-colors group-hover:text-brand-700 sm:text-lg">{{ $service->title }}</h3>
+                                </div>
+                                <p class="mt-2 text-[11px] leading-6 text-slate-500 sm:text-xs">{{ $service->summary }}</p>
+                            </div>
+
+                            <span class="mt-4 inline-flex items-center gap-1.5 px-0.5 text-[11px] font-bold text-brand-600 sm:text-xs">
+                                مشاهده خدمت
+                                <svg class="h-3.5 w-3.5 rotate-180 transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </span>
+                        </a>
+                    @endforeach
                 </div>
-                <div class="reveal rounded-2xl border border-sky-100 bg-sky-50/50 p-5" style="transition-delay: 180ms">
-                    <div class="w-10 h-10 rounded-xl bg-sky-100 grid place-items-center text-sky-500">☁</div>
-                    <h3 class="mt-4 font-bold text-sm">توسعه وب</h3>
-                    <p class="mt-2 text-xs text-slate-500 leading-6">توسعه اختصاصی و شخصی‌سازی برنامه‌های وب.</p>
-                    <span class="mt-4 w-8 h-8 rounded-full border border-sky-200 text-sky-500 grid place-items-center">←</span>
-                </div>
-                <div class="reveal rounded-2xl border border-indigo-100 bg-indigo-50/50 p-5" style="transition-delay: 240ms">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-100 grid place-items-center text-indigo-500">&lt;/&gt;</div>
-                    <h3 class="mt-4 font-bold text-sm">طراحی سایت</h3>
-                    <p class="mt-2 text-xs text-slate-500 leading-6">طراحی سایت‌های مدرن، سریع و کاملاً اختصاصی.</p>
-                    <span class="mt-4 w-8 h-8 rounded-full border border-indigo-200 text-indigo-500 grid place-items-center">←</span>
-                </div>
-                <div class="reveal rounded-2xl border border-emerald-100 bg-emerald-50/50 p-5" style="transition-delay: 300ms">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-100 grid place-items-center text-emerald-500">⌕</div>
-                    <h3 class="mt-4 font-bold text-sm">سئو</h3>
-                    <p class="mt-2 text-xs text-slate-500 leading-6">بهینه‌سازی سایت برای رتبه‌های بالاتر در گوگل.</p>
-                    <span class="mt-4 w-8 h-8 rounded-full border border-emerald-200 text-emerald-500 grid place-items-center">←</span>
-                </div>
+
+                <p class="reveal mt-6 text-center text-[11px] text-slate-500 sm:text-xs">
+                    مطمئن نیستید کدام خدمت مناسب شماست؟
+                    <a href="#contact" class="font-bold text-brand-600 hover:text-brand-700">مشاوره رایگان بگیرید ←</a>
+                </p>
             </div>
-        </div>
-    </section>
+        </section>
+    @endif
 
     {{-- ============ PORTFOLIO ============ --}}
     <section id="portfolio" class="py-12 md:py-16 bg-slate-50">

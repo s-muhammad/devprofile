@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" role="img" aria-label="تصویر توسعه وب">
+  <defs>
+    <linearGradient id="dev-top" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#edf3f6"/>
+    </linearGradient>
+    <linearGradient id="dev-side" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#cddae2"/>
+      <stop offset="1" stop-color="#b9c9d3"/>
+    </linearGradient>
+    <linearGradient id="dev-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+    <filter id="dev-shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect x="42" y="58" width="316" height="190" rx="100" fill="#f2f6f8" opacity="0.55"/>
+
+  <g stroke="#dde6eb" stroke-width="1.2">
+    <path d="M200 76 L346 158 L200 240 L54 158 Z" fill="#ffffff" fill-opacity="0.5"/>
+    <path d="M200 98 L314 160 L200 222 L86 160 Z" fill="none" stroke-dasharray="3 6"/>
+  </g>
+
+  <g filter="url(#dev-shadow)">
+    <!-- bottom slab -->
+    <g transform="translate(200 208) scale(1 0.56) rotate(45)">
+      <rect x="-100" y="-50" width="200" height="100" rx="14" fill="url(#dev-side)"/>
+    </g>
+    <g transform="translate(200 196) scale(1 0.56) rotate(45)">
+      <rect x="-100" y="-50" width="200" height="100" rx="14" fill="url(#dev-top)" stroke="#d6e0e7" stroke-width="1.4"/>
+    </g>
+
+    <!-- middle slab -->
+    <g transform="translate(200 176) scale(1 0.56) rotate(45)">
+      <rect x="-100" y="-50" width="200" height="100" rx="14" fill="url(#dev-side)"/>
+    </g>
+    <g transform="translate(200 164) scale(1 0.56) rotate(45)">
+      <rect x="-100" y="-50" width="200" height="100" rx="14" fill="url(#dev-top)" stroke="#d6e0e7" stroke-width="1.4"/>
+      <circle cx="-76" cy="-14" r="4" fill="#9fd7ce"/>
+      <rect x="-62" y="-19" width="54" height="6" rx="3" fill="#dbe5ea"/>
+      <rect x="36" y="-19" width="38" height="6" rx="3" fill="#e3ebef"/>
+    </g>
+
+    <!-- top slab -->
+    <g transform="translate(200 144) scale(1 0.56) rotate(45)">
+      <rect x="-100" y="-50" width="200" height="100" rx="14" fill="url(#dev-side)"/>
+    </g>
+    <g transform="translate(200 132) scale(1 0.56) rotate(45)">
+      <rect x="-100" y="-50" width="200" height="100" rx="14" fill="url(#dev-top)" stroke="#cfdde5" stroke-width="1.6"/>
+      <rect x="-82" y="-32" width="46" height="46" rx="10" fill="#e2efec" stroke="#cfe2de"/>
+      <path d="M-68 -16 l-7 7 7 7 M-50 -16 l7 7 -7 7" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-20" y="-28" width="72" height="8" rx="4" fill="#0f766e" opacity="0.85"/>
+      <rect x="-20" y="-10" width="94" height="7" rx="3.5" fill="#d7e2e8"/>
+      <rect x="-20" y="6" width="62" height="7" rx="3.5" fill="#e1e9ee"/>
+      <circle cx="76" cy="16" r="5" fill="#9fd7ce"/>
+    </g>
+  </g>
+
+  <g transform="translate(284 84)">
+    <rect width="48" height="48" rx="14" fill="#ffffff" stroke="#dfe8ed"/>
+    <path d="M17 14 l-6 10 6 10 M31 14 l6 10 -6 10" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g transform="translate(72 92)">
+    <rect width="44" height="44" rx="13" fill="#ffffff" stroke="#dfe8ed"/>
+    <circle cx="14" cy="15" r="2.4" fill="#14b8a6"/>
+    <circle cx="22" cy="15" r="2.4" fill="#0f766e"/>
+    <circle cx="30" cy="15" r="2.4" fill="#99d8ce"/>
+    <rect x="12" y="24" width="20" height="4" rx="2" fill="#cfe2de"/>
+    <rect x="12" y="31" width="13" height="4" rx="2" fill="#e1e9ee"/>
+  </g>
+
+  <path d="M226 58 l3.4 8.6 8.6 3.4 -8.6 3.4 -3.4 8.6 -3.4 -8.6 -8.6 -3.4 8.6 -3.4 z" fill="#cfe3df"/>
+</svg>
