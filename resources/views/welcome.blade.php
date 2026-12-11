@@ -1,5 +1,9 @@
 @extends('partials.layout')
 
+@section('seo_title', 'DevProfile | طراحی سایت حرفه‌ای، سئو و توسعه وب')
+@section('seo_description', 'DevProfile (devprofile) با تجربه در طراحی سایت، سئو و توسعه وب، از اولین مشاوره تا پشتیبانی پس از تحویل همراه شماست. طراحی مدرن، سرعت بالا و سئوی اصولی؛ همین حالا پروژه‌تان را شروع کنید.')
+@section('seo_keywords', 'devprofile, DevProfile, دیو پروفایل, طراحی سایت, سئو, بهینه‌سازی سایت, توسعه وب, طراحی سایت حرفه‌ای, شرکت طراحی سایت')
+
 @push('head')
     <style>
         #home, #services, #portfolio, #about, #process, #testimonials, #blog, #contact { scroll-margin-top: 80px; }
@@ -67,7 +71,7 @@
 
         $fallbackProjects = [
             ['title' => 'سایت شخصی و رزومه', 'description' => 'طراحی سایت رزومه و معرفی مهارت‌ها', 'tag' => 'طراحی سایت', 'gradient' => 'from-purple-900 to-fuchsia-600'],
-            ['title' => 'پروژه سئو فروشگاهی', 'description' => 'افزایش رتبه در گوگل و رشد ترافیک ارگانیک', 'tag' => 'سئو', 'gradient' => 'from-slate-100 to-indigo-100'],
+            ['title' => 'پروژه سئو فروشگاهی', 'description' => 'افزایش رتبه در گوگل و رشد ترافیک ارگانیک', 'tag' => 'سئو', 'gradient' => 'from-indigo-600 to-sky-500'],
             ['title' => 'سایت شرکتی صنعتی', 'description' => 'طراحی و توسعه سایت شرکتی با پنل مدیریت', 'tag' => 'طراحی سایت', 'gradient' => 'from-slate-900 to-slate-700'],
         ];
 
@@ -82,13 +86,13 @@
     <section id="home" class="relative overflow-hidden bg-gradient-to-b from-brand-50/60 to-white">
         <div class="max-w-6xl mx-auto px-4 py-12 md:py-24 grid md:grid-cols-2 gap-10 md:gap-12 items-center">
             <div>
-                <span class="inline-block text-xs bg-brand-50 text-brand-600 rounded-md px-3 py-1 mb-5">طراحی سایت، سئو و توسعه وب</span>
+                <span class="inline-block text-xs bg-brand-50 text-brand-600 rounded-md px-3 py-1 mb-5">DevProfile | طراحی سایت، سئو و توسعه وب</span>
                 <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-snug text-slate-900">
-                    طراحی سایت حرفه‌ای،<br>
-                    با ظاهری مدرن و <span class="text-brand-600">سئوی اصولی</span>
+                    طراحی سایت حرفه‌ای با <span class="text-brand-600" dir="ltr">DevProfile</span>،<br>
+                    ظاهری مدرن و <span class="text-brand-600">سئوی اصولی</span>
                 </h1>
                 <p class="mt-5 text-sm sm:text-base text-slate-600 leading-8 max-w-md">
-                    با تجربه طراحی سایت و سئو، به شما کمک می‌کنم تا کسب‌وکار آنلاین خود را به بهترین شکل راه‌اندازی کنید و در گوگل دیده شوید.
+                    در DevProfile با تجربه‌ی طراحی سایت و سئو، کمک می‌کنم کسب‌وکار آنلاین شما به بهترین شکل راه‌اندازی شود و در گوگل دیده شوید.
                 </p>
                 <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
                     <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium rounded-xl px-6 py-3 shadow-lg shadow-brand-500/30 transition">
@@ -109,7 +113,7 @@
 
             {{-- Hero visual --}}
             <div class="hidden lg:grid relative h-64 sm:h-72 md:h-96">
-                <img src="/Hero-Mockup.png" alt="نمونه سایت ریسپانسیو و بهینه‌شده برای سئو روی لپ‌تاپ و موبایل" fetchpriority="high" decoding="async">
+                <img src="/Hero-Mockup.png" width="1536" height="1024" alt="نمونه سایت ریسپانسیو و بهینه‌شده برای سئو روی لپ‌تاپ و موبایل - DevProfile" fetchpriority="high" decoding="async">
                 <div class="absolute top-0 left-0 sm:left-4 bg-white rounded-xl shadow-xl px-3 py-2 sm:px-4 sm:py-3 text-[11px] sm:text-xs flex items-center gap-2">
                     <span class="text-green-500 text-base sm:text-lg">↗</span>
                     <div><b class="block">SEO</b><span class="text-slate-500">رتبه بهتر در گوگل</span></div>
@@ -171,86 +175,247 @@
     @endif
 
     {{-- ============ PORTFOLIO ============ --}}
-    <section id="portfolio" class="py-12 md:py-16 bg-slate-50">
-        <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-[1fr_2fr] gap-8 items-center">
-            <div class="reveal">
-                <span class="text-xs bg-brand-50 text-brand-600 rounded-md px-3 py-1">نمونه‌کارهای ما</span>
-                <h2 class="mt-4 text-xl sm:text-2xl font-extrabold">پروژه‌های اخیر</h2>
-                <p class="mt-3 text-sm text-slate-500 leading-7">برخی از نمونه‌کارهای انجام شده در زمینه طراحی سایت، سئو و توسعه وب را مشاهده کنید.</p>
-                <a href="#contact" class="mt-5 inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium rounded-xl px-5 py-2.5 transition">
-                    پروژه‌ات را شروع کنیم
-                    <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </a>
+    <section id="portfolio" class="py-12 md:py-16">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="reveal mx-auto max-w-2xl text-center">
+                <span class="inline-block text-xs bg-brand-50 text-brand-600 rounded-md px-3 py-1">نمونه‌کارهای ما</span>
+                <h2 class="mt-4 text-xl sm:text-2xl md:text-3xl font-extrabold">پروژه‌هایی که با وسواس ساخته شده‌اند</h2>
+                <p class="mt-3 text-xs sm:text-sm text-slate-500">نمونه‌ای از طراحی سایت، سئو و توسعه وب؛ روی هر پروژه کلیک کنید تا نتیجه کار را ببینید.</p>
             </div>
-            <div class="grid sm:grid-cols-3 gap-4">
+
+            <div class="mt-8 md:mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
                 @forelse ($projects as $project)
-                    <article class="reveal bg-white rounded-2xl p-3 shadow-sm" style="transition-delay: {{ $loop->index * 90 }}ms">
-                        <div class="relative h-36 rounded-xl overflow-hidden bg-gradient-to-br from-slate-100 to-indigo-100">
+                    @php $isWide = $loop->last && $loop->count % 2 === 1; @endphp
+                    <article class="reveal group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-b from-[#fafbfc] to-[#f3f6f7] p-3 transition duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-[0_24px_50px_-32px_rgba(15,23,42,.5)] {{ $isWide ? 'sm:col-span-2 lg:col-span-1' : '' }}"
+                             style="transition-delay: {{ 60 + $loop->index * 70 }}ms">
+                        <div class="relative aspect-[4/3] overflow-hidden rounded-xl bg-gradient-to-br from-slate-100 to-indigo-100 {{ $isWide ? 'sm:aspect-[16/6] lg:aspect-[4/3]' : '' }}">
                             @if ($project->image)
-                                <img src="{{ asset($project->image) }}" alt="نمونه‌کار {{ $project->title }}" loading="lazy" decoding="async" class="w-full h-full object-cover">
-                            @endif
-                            <span class="absolute bottom-2 right-2 text-[10px] bg-white text-brand-600 rounded px-2 py-0.5">پروژه</span>
-                        </div>
-                        <h3 class="mt-3 text-sm font-bold">
-                            @if ($project->url)
-                                <a href="{{ $project->url }}" target="_blank" rel="noopener" class="hover:text-brand-600 transition">{{ $project->title }}</a>
+                                <img src="{{ asset($project->image) }}" alt="نمونه‌کار {{ $project->title }}" loading="lazy" decoding="async"
+                                     class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]">
                             @else
-                                {{ $project->title }}
+                                <div class="grid h-full w-full place-items-center bg-gradient-to-br from-slate-900 to-brand-700">
+                                    <span class="text-4xl font-black text-white/25" dir="ltr">&lt;/&gt;</span>
+                                </div>
                             @endif
-                        </h3>
-                        <p class="text-xs text-slate-500 mt-1 line-clamp-2">{{ $project->description }}</p>
+
+                            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+
+                            <span class="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold text-brand-600 shadow-sm backdrop-blur">
+                                <span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>
+                                پروژه
+                            </span>
+
+                            @if ($project->url)
+                                <a href="{{ $project->url }}" target="_blank" rel="noopener" class="absolute inset-0" aria-label="مشاهده پروژه {{ $project->title }}"></a>
+                            @endif
+                        </div>
+
+                        <div class="flex flex-1 flex-col px-1.5 pb-1 pt-4">
+                            <h3 class="text-sm font-extrabold text-slate-900 transition-colors group-hover:text-brand-700 sm:text-base">
+                                @if ($project->url)
+                                    <a href="{{ $project->url }}" target="_blank" rel="noopener">{{ $project->title }}</a>
+                                @else
+                                    {{ $project->title }}
+                                @endif
+                            </h3>
+                            <p class="mt-2 line-clamp-2 flex-1 text-[11px] leading-6 text-slate-500 sm:text-xs">{{ $project->description }}</p>
+
+                            <span class="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-600 sm:text-xs">
+                                مشاهده پروژه
+                                <svg class="h-3.5 w-3.5 rotate-180 transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </span>
+                        </div>
                     </article>
                 @empty
                     @foreach ($fallbackProjects as $project)
-                        <article class="reveal bg-white rounded-2xl p-3 shadow-sm" style="transition-delay: {{ $loop->index * 90 }}ms">
-                            <div class="relative h-36 rounded-xl bg-gradient-to-br {{ $project['gradient'] }}">
-                                <span class="absolute bottom-2 right-2 text-[10px] bg-white text-brand-600 rounded px-2 py-0.5">{{ $project['tag'] }}</span>
+                        @php $isWide = $loop->last && $loop->count % 2 === 1; @endphp
+                        <article class="reveal group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-b from-[#fafbfc] to-[#f3f6f7] p-3 transition duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-[0_24px_50px_-32px_rgba(15,23,42,.5)] {{ $isWide ? 'sm:col-span-2 lg:col-span-1' : '' }}"
+                                 style="transition-delay: {{ 60 + $loop->index * 70 }}ms">
+                            <div class="relative aspect-[4/3] overflow-hidden rounded-xl bg-gradient-to-br {{ $project['gradient'] }} {{ $isWide ? 'sm:aspect-[16/6] lg:aspect-[4/3]' : '' }}">
+                                <div class="grid h-full w-full place-items-center">
+                                    <span class="text-4xl font-black text-white/25" dir="ltr">&lt;/&gt;</span>
+                                </div>
+                                <span class="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold text-brand-600 shadow-sm backdrop-blur">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>
+                                    {{ $project['tag'] }}
+                                </span>
                             </div>
-                            <h3 class="mt-3 text-sm font-bold">{{ $project['title'] }}</h3>
-                            <p class="text-xs text-slate-500 mt-1">{{ $project['description'] }}</p>
+                            <div class="flex flex-1 flex-col px-1.5 pb-1 pt-4">
+                                <h3 class="text-sm font-extrabold text-slate-900 sm:text-base">{{ $project['title'] }}</h3>
+                                <p class="mt-2 line-clamp-2 flex-1 text-[11px] leading-6 text-slate-500 sm:text-xs">{{ $project['description'] }}</p>
+                                <span class="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-600 sm:text-xs">
+                                    مشاهده پروژه
+                                    <svg class="h-3.5 w-3.5 rotate-180 transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                </span>
+                            </div>
                         </article>
                     @endforeach
                 @endforelse
             </div>
+
+            <p class="reveal mt-6 text-center text-[11px] text-slate-500 sm:text-xs">
+                پروژه شما می‌تواند نفر بعدی باشد.
+                <a href="#contact" class="font-bold text-brand-600 hover:text-brand-700">شروع کنیم ←</a>
+            </p>
         </div>
     </section>
 
     {{-- ============ WHY ME ============ --}}
     <section id="about" class="py-12 md:py-16">
         <div class="max-w-6xl mx-auto px-4">
-            <div class="reveal rounded-3xl bg-slate-50 p-6 sm:p-8 grid lg:grid-cols-3 gap-8 items-center">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 order-3 lg:order-none">
-                    <div class="flex gap-3"><span class="w-9 h-9 shrink-0 rounded-full bg-brand-50 text-brand-600 grid place-items-center">★</span><div><h3 class="text-sm font-bold">تجربه کاری بالا</h3><p class="text-xs text-slate-500 mt-1 leading-6">سال‌ها تجربه در طراحی سایت و سئو.</p></div></div>
-                    <div class="flex gap-3"><span class="w-9 h-9 shrink-0 rounded-full bg-brand-50 text-brand-600 grid place-items-center">⚡</span><div><h3 class="text-sm font-bold">تسلط بر ابزارهای مدرن</h3><p class="text-xs text-slate-500 mt-1 leading-6">استفاده از جدیدترین تکنولوژی‌ها.</p></div></div>
-                    <div class="flex gap-3"><span class="w-9 h-9 shrink-0 rounded-full bg-brand-50 text-brand-600 grid place-items-center">🎧</span><div><h3 class="text-sm font-bold">پشتیبانی واقعی</h3><p class="text-xs text-slate-500 mt-1 leading-6">پاسخگویی سریع و همراهی حتی بعد از تحویل.</p></div></div>
-                    <div class="flex gap-3"><span class="w-9 h-9 shrink-0 rounded-full bg-brand-50 text-brand-600 grid place-items-center">↗</span><div><h3 class="text-sm font-bold">رعایت اصول سئو</h3><p class="text-xs text-slate-500 mt-1 leading-6">سایت‌های بهینه و آماده رشد در گوگل.</p></div></div>
+            <div class="reveal mx-auto max-w-2xl text-center">
+                <span class="inline-block text-xs bg-brand-50 text-brand-600 rounded-md px-3 py-1">چرا من؟</span>
+                <h2 class="mt-4 text-xl sm:text-2xl md:text-3xl font-extrabold">تجربه، تخصص، تعهد</h2>
+                <p class="mt-3 text-xs sm:text-sm text-slate-500">با تمرکز بر کیفیت، تجربه کاربری و سئو، پروژه شما با دقت، سرعت و تعهد کامل انجام می‌شود.</p>
+            </div>
+
+            <div class="mt-8 grid gap-3 md:mt-10 md:gap-4 lg:grid-cols-12">
+                {{-- intro card --}}
+                <div class="reveal relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-b from-[#fafbfc] to-[#f3f6f7] p-6 sm:p-7 lg:col-span-5">
+                    <span class="pointer-events-none absolute -left-16 -top-16 h-44 w-44 rounded-full bg-brand-500/10 blur-2xl"></span>
+
+                    <h3 class="text-lg font-extrabold text-slate-900 sm:text-xl">همراهی واقعی، از اولین مشاوره تا بعد از تحویل</h3>
+                    <p class="mt-3 text-xs leading-6 text-slate-500 sm:text-sm sm:leading-7">
+                        سال‌هاست در کنار کسب‌وکارها سایت می‌سازم؛ با گوش دادن دقیق به نیازها، انتخاب درست تکنولوژی و رعایت اصول سئو از روز اول.
+                    </p>
+
+                    <ul class="mt-5 space-y-2.5 text-[11px] text-slate-600 sm:text-xs">
+                        <li class="flex items-center gap-2">
+                            <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600">
+                                <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            ارتباط مستقیم و بدون واسطه
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600">
+                                <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            گزارش شفاف در طول پروژه
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600">
+                                <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            تمرکز روی نتیجه، نه فقط تحویل
+                        </li>
+                    </ul>
+
+                    <div class="relative mt-6 flex flex-1 items-end justify-center">
+                        <img src="/developer.png" width="1536" height="1024" alt="توسعه‌دهنده وب در حال کدنویسی - DevProfile" loading="lazy" decoding="async"
+                             class="mx-auto h-auto max-h-56 w-auto object-contain sm:max-h-64">
+                    </div>
                 </div>
-                <div>
-                    <span class="text-xs bg-white text-brand-600 border border-slate-100 rounded-md px-3 py-1">چرا من؟</span>
-                    <h2 class="mt-4 text-xl sm:text-2xl font-extrabold">تجربه، تخصص، تعهد</h2>
-                    <p class="mt-3 text-sm text-slate-500 leading-7">با تمرکز بر کیفیت، تجربه کاربری و سئو، پروژه‌های شما را با دقت، سرعت و تعهد کامل انجام می‌دهم.</p>
-                </div>
-                <div class="hidden lg:grid place-items-center h-48 rounded-2xl bg-gradient-to-br from-brand-100 to-white text-6xl">
-                    <img src="/developer.png" alt="توسعه‌دهنده وب در حال کدنویسی" loading="lazy" decoding="async">
+
+                {{-- feature cards --}}
+                <div class="grid gap-3 sm:grid-cols-2 md:gap-4 lg:col-span-7">
+                    <div class="reveal group relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-b from-[#fafbfc] to-[#f3f6f7] p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-[0_24px_50px_-32px_rgba(15,23,42,.5)]" style="transition-delay: 60ms">
+                        <span class="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-indigo-500 text-white shadow-lg shadow-brand-500/25">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a6 6 0 100-12 6 6 0 000 12z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.2 13.4L7 22l5-3 5 3-1.2-8.6"/></svg>
+                        </span>
+                        <h3 class="mt-4 text-sm font-extrabold text-slate-900 sm:text-base">تجربه کاری بالا</h3>
+                        <p class="mt-2 text-[11px] leading-6 text-slate-500 sm:text-xs">سال‌ها تجربه در طراحی سایت و سئو، روی پروژه‌های واقعی.</p>
+                        <span class="pointer-events-none absolute -bottom-10 -left-10 h-28 w-28 rounded-full bg-brand-500/5 transition-colors group-hover:bg-brand-500/10"></span>
+                    </div>
+
+                    <div class="reveal group relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-b from-[#fafbfc] to-[#f3f6f7] p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-[0_24px_50px_-32px_rgba(15,23,42,.5)]" style="transition-delay: 130ms">
+                        <span class="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 text-white shadow-lg shadow-sky-500/25">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3M16 9l3 3-3 3M13.5 5l-3 14"/></svg>
+                        </span>
+                        <h3 class="mt-4 text-sm font-extrabold text-slate-900 sm:text-base">تسلط بر ابزارهای مدرن</h3>
+                        <p class="mt-2 text-[11px] leading-6 text-slate-500 sm:text-xs">استفاده از جدیدترین تکنولوژی‌ها برای سایتی سریع و قابل توسعه.</p>
+                        <span class="pointer-events-none absolute -bottom-10 -left-10 h-28 w-28 rounded-full bg-sky-500/5 transition-colors group-hover:bg-sky-500/10"></span>
+                    </div>
+
+                    <div class="reveal group relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-b from-[#fafbfc] to-[#f3f6f7] p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-[0_24px_50px_-32px_rgba(15,23,42,.5)]" style="transition-delay: 200ms">
+                        <span class="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-400 text-white shadow-lg shadow-emerald-500/25">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 13a8 8 0 1116 0"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 13v3a2 2 0 002 2h1a1 1 0 001-1v-4a1 1 0 00-1-1H4zM20 13v3a2 2 0 01-2 2h-1a1 1 0 01-1-1v-4a1 1 0 011-1h3z"/></svg>
+                        </span>
+                        <h3 class="mt-4 text-sm font-extrabold text-slate-900 sm:text-base">پشتیبانی واقعی</h3>
+                        <p class="mt-2 text-[11px] leading-6 text-slate-500 sm:text-xs">پاسخگویی سریع و همراهی حتی بعد از تحویل پروژه.</p>
+                        <span class="pointer-events-none absolute -bottom-10 -left-10 h-28 w-28 rounded-full bg-emerald-500/5 transition-colors group-hover:bg-emerald-500/10"></span>
+                    </div>
+
+                    <div class="reveal group relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-b from-[#fafbfc] to-[#f3f6f7] p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-[0_24px_50px_-32px_rgba(15,23,42,.5)]" style="transition-delay: 270ms">
+                        <span class="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-400 text-white shadow-lg shadow-amber-500/25">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 7h7v7"/></svg>
+                        </span>
+                        <h3 class="mt-4 text-sm font-extrabold text-slate-900 sm:text-base">رعایت اصول سئو</h3>
+                        <p class="mt-2 text-[11px] leading-6 text-slate-500 sm:text-xs">سایت‌های بهینه و آماده رشد در نتایج گوگل از همان روز اول.</p>
+                        <span class="pointer-events-none absolute -bottom-10 -left-10 h-28 w-28 rounded-full bg-amber-500/5 transition-colors group-hover:bg-amber-500/10"></span>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     {{-- ============ PROCESS ============ --}}
-    <section id="process" class="py-12 md:py-16 bg-brand-50/40">
-        <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-[1fr_2.5fr] gap-8 md:gap-10 items-center">
-            <div class="reveal">
-                <span class="text-xs text-brand-600">فرآیند کار</span>
-                <h2 class="mt-2 text-lg sm:text-xl font-extrabold">از ایده تا اجرا، در چند قدم ساده</h2>
-                <p class="mt-3 text-sm text-slate-500 leading-7">با یک برنامه‌ریزی دقیق، پروژه شما بدون دردسر و در زمان توافق‌شده تحویل داده می‌شود.</p>
+    <section id="process" class="py-12 md:py-16 bg-gradient-to-b from-brand-50/60 to-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="reveal mx-auto max-w-2xl text-center">
+                <span class="inline-block text-xs bg-white text-brand-600 border border-brand-100 rounded-md px-3 py-1">فرآیند کار</span>
+                <h2 class="mt-4 text-xl sm:text-2xl md:text-3xl font-extrabold">از ایده تا اجرا، در چند قدم ساده</h2>
+                <p class="mt-3 text-xs sm:text-sm text-slate-500">با یک برنامه‌ریزی دقیق، پروژه شما بدون دردسر و در زمان توافق‌شده تحویل داده می‌شود.</p>
             </div>
-            <ol class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <li class="reveal bg-white rounded-2xl p-5 shadow-sm" style="transition-delay: 60ms"><div class="w-10 h-10 rounded-full bg-brand-50 text-brand-600 grid place-items-center">💬</div><h3 class="mt-3 text-sm font-bold">مشاوره و بررسی نیازها</h3><p class="mt-1 text-xs text-slate-500 leading-6">بررسی دقیق نیازها و ارائه بهترین راهکار.</p></li>
-                <li class="reveal bg-white rounded-2xl p-5 shadow-sm" style="transition-delay: 120ms"><div class="w-10 h-10 rounded-full bg-brand-50 text-brand-600 grid place-items-center">&lt;/&gt;</div><h3 class="mt-3 text-sm font-bold">طراحی و توسعه</h3><p class="mt-1 text-xs text-slate-500 leading-6">شروع طراحی و توسعه با گزارش روند کار.</p></li>
-                <li class="reveal bg-white rounded-2xl p-5 shadow-sm" style="transition-delay: 180ms"><div class="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 grid place-items-center">✓</div><h3 class="mt-3 text-sm font-bold">تست و بررسی نهایی</h3><p class="mt-1 text-xs text-slate-500 leading-6">اطمینان از کیفیت، سرعت و سئو.</p></li>
-                <li class="reveal bg-white rounded-2xl p-5 shadow-sm" style="transition-delay: 240ms"><div class="w-10 h-10 rounded-full bg-brand-50 text-brand-600 grid place-items-center">🚀</div><h3 class="mt-3 text-sm font-bold">تحویل و پشتیبانی</h3><p class="mt-1 text-xs text-slate-500 leading-6">تحویل پروژه و پشتیبانی پس از اجرا.</p></li>
+
+            <ol class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 md:mt-10 md:gap-4 lg:grid-cols-4">
+                <li class="reveal group relative rounded-2xl border border-slate-200/90 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-[0_24px_50px_-32px_rgba(15,23,42,.5)]" style="transition-delay: 60ms">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-indigo-500 text-white shadow-lg shadow-brand-500/25">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a8 8 0 01-8 8H5l-2 2V12a8 8 0 018-8h2a8 8 0 018 8z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5"/></svg>
+                        </span>
+                        <span class="text-2xl font-black tabular-nums text-slate-200 transition-colors group-hover:text-brand-200">۰۱</span>
+                    </div>
+                    <h3 class="mt-4 text-sm font-extrabold text-slate-900 sm:text-base">مشاوره و بررسی نیازها</h3>
+                    <p class="mt-2 text-[11px] leading-6 text-slate-500 sm:text-xs">بررسی دقیق نیازها و ارائه بهترین راهکار برای پروژه شما.</p>
+                    <span class="pointer-events-none absolute -left-4 top-9 hidden h-4 w-4 text-brand-300 lg:block">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="h-4 w-4 rotate-180"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                </li>
+
+                <li class="reveal group relative rounded-2xl border border-slate-200/90 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-[0_24px_50px_-32px_rgba(15,23,42,.5)]" style="transition-delay: 130ms">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 text-white shadow-lg shadow-sky-500/25">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3M16 9l3 3-3 3M13.5 5l-3 14"/></svg>
+                        </span>
+                        <span class="text-2xl font-black tabular-nums text-slate-200 transition-colors group-hover:text-brand-200">۰۲</span>
+                    </div>
+                    <h3 class="mt-4 text-sm font-extrabold text-slate-900 sm:text-base">طراحی و توسعه</h3>
+                    <p class="mt-2 text-[11px] leading-6 text-slate-500 sm:text-xs">شروع طراحی و توسعه با گزارش شفاف از روند کار.</p>
+                    <span class="pointer-events-none absolute -left-4 top-9 hidden h-4 w-4 text-brand-300 lg:block">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="h-4 w-4 rotate-180"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                </li>
+
+                <li class="reveal group relative rounded-2xl border border-slate-200/90 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-[0_24px_50px_-32px_rgba(15,23,42,.5)]" style="transition-delay: 200ms">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-400 text-white shadow-lg shadow-emerald-500/25">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.5l2 2 4-4.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.1 1.6 2.6-.2 1 2.4 2.3 1.3-.7 2.5.7 2.5-2.3 1.3-1 2.4-2.6-.2L12 21l-2.1-1.6-2.6.2-1-2.4L4 15.9l.7-2.5L4 10.9l2.3-1.3 1-2.4 2.6.2L12 3z"/></svg>
+                        </span>
+                        <span class="text-2xl font-black tabular-nums text-slate-200 transition-colors group-hover:text-brand-200">۰۳</span>
+                    </div>
+                    <h3 class="mt-4 text-sm font-extrabold text-slate-900 sm:text-base">تست و بررسی نهایی</h3>
+                    <p class="mt-2 text-[11px] leading-6 text-slate-500 sm:text-xs">اطمینان از کیفیت، سرعت و بهینه‌بودن برای سئو.</p>
+                    <span class="pointer-events-none absolute -left-4 top-9 hidden h-4 w-4 text-brand-300 lg:block">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="h-4 w-4 rotate-180"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                </li>
+
+                <li class="reveal group relative rounded-2xl border border-slate-200/90 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-[0_24px_50px_-32px_rgba(15,23,42,.5)]" style="transition-delay: 270ms">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-400 text-white shadow-lg shadow-amber-500/25">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15c-1.5.8-3 2.5-4 4 1.5 1 3.2-.5 4-2M14 4c3.5 0 6 2.5 6 6 0 4.5-4.5 8-8 8-2 0-4-1-4-1l-3-3s-1-2-1-4c0-3.5 3.5-6 10-6z"/><circle cx="15" cy="9" r="1.5"/></svg>
+                        </span>
+                        <span class="text-2xl font-black tabular-nums text-slate-200 transition-colors group-hover:text-brand-200">۰۴</span>
+                    </div>
+                    <h3 class="mt-4 text-sm font-extrabold text-slate-900 sm:text-base">تحویل و پشتیبانی</h3>
+                    <p class="mt-2 text-[11px] leading-6 text-slate-500 sm:text-xs">تحویل پروژه در زمان مقرر و پشتیبانی پس از اجرا.</p>
+                </li>
             </ol>
+
+            <p class="reveal mt-6 text-center text-[11px] text-slate-500 sm:text-xs">
+                در هر مرحله در جریان پیشرفت کار قرار می‌گیرید.
+                <a href="#contact" class="font-bold text-brand-600 hover:text-brand-700">شروع پروژه ←</a>
+            </p>
         </div>
     </section>
 
@@ -282,36 +447,85 @@
     {{-- ============ BLOG ============ --}}
     <section id="blog" class="py-12 md:pb-16">
         <div class="max-w-6xl mx-auto px-4">
-            <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div class="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <span class="text-xs text-brand-600">مقالات و آموزش‌ها</span>
-                    <h2 class="mt-2 text-lg sm:text-xl font-extrabold">آخرین مقالات و نکات کاربردی</h2>
+                    <span class="inline-block text-xs bg-brand-50 text-brand-600 rounded-md px-3 py-1">مقالات و آموزش‌ها</span>
+                    <h2 class="mt-4 text-xl sm:text-2xl md:text-3xl font-extrabold">آخرین مقالات و نکات کاربردی</h2>
+                    <p class="mt-3 max-w-xl text-xs sm:text-sm text-slate-500">تجربه‌ها و آموخته‌هایم از طراحی سایت و سئو را اینجا می‌نویسم.</p>
                 </div>
-                <a href="{{ url('blog') }}" class="text-xs text-brand-600 shrink-0">مشاهده همه مقالات ←</a>
+                <a href="{{ url('blog') }}" class="group inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-xs font-bold text-slate-700 transition hover:border-brand-500 hover:text-brand-600 sm:self-auto">
+                    مشاهده همه مقالات
+                    <svg class="h-4 w-4 rotate-180 transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
             </div>
-            <div class="mt-6 md:mt-8 grid sm:grid-cols-3 gap-5">
+
+            <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 md:mt-10 md:gap-4 lg:grid-cols-3">
                 @forelse ($blogs as $blog)
-                    <article class="reveal rounded-2xl overflow-hidden border border-slate-100 shadow-sm" style="transition-delay: {{ $loop->index * 90 }}ms">
-                        <a href="{{ $blog->routeUrl() }}" class="block group">
-                            <div class="relative h-32 bg-gradient-to-br from-slate-900 to-brand-700">
-                                @if ($blog->image)
-                                    <img src="{{ asset($blog->image) }}" alt="{{ $blog->title }}" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-                                @endif
-                                <span class="absolute bottom-2 left-2 text-[10px] bg-white text-brand-600 rounded px-2 py-0.5">مقاله</span>
-                            </div>
-                            <div class="p-4">
-                                <h3 class="text-xs font-bold leading-6 line-clamp-2 group-hover:text-brand-600 transition">{{ $blog->title }}</h3>
-                                <time class="text-[10px] text-slate-500">{{ jalali_date($blog->created_at) }}</time>
-                            </div>
+                    @php $isWide = $loop->last && $loop->count % 2 === 1; @endphp
+                    <article class="reveal group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-b from-[#fafbfc] to-[#f3f6f7] p-3 transition duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-[0_24px_50px_-32px_rgba(15,23,42,.5)] {{ $isWide ? 'sm:col-span-2 lg:col-span-1' : '' }}"
+                             style="transition-delay: {{ 60 + $loop->index * 70 }}ms">
+                        <a href="{{ $blog->routeUrl() }}" class="relative block aspect-[16/10] overflow-hidden rounded-xl bg-gradient-to-br from-slate-900 to-brand-700 {{ $isWide ? 'sm:aspect-[16/6] lg:aspect-[16/10]' : '' }}" tabindex="-1" aria-hidden="true">
+                            @if ($blog->image)
+                                <img src="{{ asset($blog->image) }}" alt="{{ $blog->title }}" loading="lazy" decoding="async"
+                                     class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+                            @else
+                                <div class="grid h-full w-full place-items-center bg-gradient-to-br from-slate-900 to-brand-700">
+                                    <svg class="h-10 w-10 text-white/20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h7v14H4zM13 5h7v14h-7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 9h1M7 13h1M16 9h1M16 13h1"/></svg>
+                                </div>
+                            @endif
+                            <span class="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold text-brand-600 shadow-sm backdrop-blur">
+                                <span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>
+                                مقاله
+                            </span>
                         </a>
+
+                        <div class="flex flex-1 flex-col px-1.5 pb-1 pt-4">
+                            <h3 class="text-sm font-extrabold leading-6 text-slate-900 transition-colors group-hover:text-brand-700">
+                                <a href="{{ $blog->routeUrl() }}" class="line-clamp-2">{{ $blog->title }}</a>
+                            </h3>
+                            <p class="mt-2 line-clamp-2 flex-1 text-[11px] leading-6 text-slate-500 sm:text-xs">
+                                {{ \Illuminate\Support\Str::limit(strip_tags($blog->summary ?: $blog->description), 110) }}
+                            </p>
+
+                            <div class="mt-4 flex items-center justify-between gap-2 border-t border-slate-200/80 pt-3 text-[10px] text-slate-500 sm:text-[11px]">
+                                <time class="inline-flex items-center gap-1.5" datetime="{{ $blog->created_at?->toDateString() }}">
+                                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path stroke-linecap="round" d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+                                    {{ jalali_date($blog->created_at) }}
+                                </time>
+                                <span class="inline-flex items-center gap-1 font-bold text-brand-600 transition-transform duration-300 group-hover:-translate-x-0.5">
+                                    مطالعه مقاله
+                                    <svg class="h-3 w-3 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                </span>
+                            </div>
+                        </div>
                     </article>
                 @empty
                     @foreach ($fallbackBlogs as $blog)
-                        <article class="reveal rounded-2xl overflow-hidden border border-slate-100 shadow-sm" style="transition-delay: {{ $loop->index * 90 }}ms">
-                            <div class="relative h-32 bg-gradient-to-br {{ $blog['gradient'] }}">
-                                <span class="absolute bottom-2 left-2 text-[10px] bg-white text-brand-600 rounded px-2 py-0.5">مقاله</span>
+                        @php $isWide = $loop->last && $loop->count % 2 === 1; @endphp
+                        <article class="reveal group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-b from-[#fafbfc] to-[#f3f6f7] p-3 transition duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-[0_24px_50px_-32px_rgba(15,23,42,.5)] {{ $isWide ? 'sm:col-span-2 lg:col-span-1' : '' }}"
+                                 style="transition-delay: {{ 60 + $loop->index * 70 }}ms">
+                            <div class="relative aspect-[16/10] overflow-hidden rounded-xl bg-gradient-to-br {{ $blog['gradient'] }} {{ $isWide ? 'sm:aspect-[16/6] lg:aspect-[16/10]' : '' }}">
+                                <div class="grid h-full w-full place-items-center">
+                                    <svg class="h-10 w-10 text-white/25" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h7v14H4zM13 5h7v14h-7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 9h1M7 13h1M16 9h1M16 13h1"/></svg>
+                                </div>
+                                <span class="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold text-brand-600 shadow-sm backdrop-blur">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>
+                                    مقاله
+                                </span>
                             </div>
-                            <div class="p-4"><h3 class="text-xs font-bold leading-6">{{ $blog['title'] }}</h3><time class="text-[10px] text-slate-500">{{ $blog['date'] }}</time></div>
+                            <div class="flex flex-1 flex-col px-1.5 pb-1 pt-4">
+                                <h3 class="text-sm font-extrabold leading-6 text-slate-900">{{ $blog['title'] }}</h3>
+                                <div class="mt-4 flex items-center justify-between gap-2 border-t border-slate-200/80 pt-3 text-[10px] text-slate-500 sm:text-[11px]">
+                                    <time class="inline-flex items-center gap-1.5">
+                                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path stroke-linecap="round" d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+                                        {{ $blog['date'] }}
+                                    </time>
+                                    <span class="inline-flex items-center gap-1 font-bold text-brand-600">
+                                        مطالعه مقاله
+                                        <svg class="h-3 w-3 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                    </span>
+                                </div>
+                            </div>
                         </article>
                     @endforeach
                 @endforelse
@@ -489,4 +703,69 @@
             </div>
         </div>
     </section>
+
+    {{-- ============ STRUCTURED DATA ============ --}}
+    @php
+        $siteUrl = url('/');
+        $siteLogo = setting('site_logo') ? asset(setting('site_logo')) : asset('android-chrome-512x512.png');
+
+        $organizationSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'ProfessionalService',
+            '@id' => $siteUrl . '#organization',
+            'name' => 'DevProfile',
+            'alternateName' => ['devprofile', 'Dev Profile', 'دیو پروفایل'],
+            'url' => $siteUrl,
+            'image' => asset('Hero-Mockup.png'),
+            'logo' => $siteLogo,
+            'description' => 'DevProfile ارائه‌دهنده خدمات طراحی سایت، سئو، توسعه وب و مشاوره فنی با تمرکز بر سرعت، تجربه کاربری و بهینه‌سازی برای موتورهای جستجو.',
+            'areaServed' => ['@type' => 'Country', 'name' => 'ایران'],
+            'knowsLanguage' => 'fa-IR',
+            'priceRange' => '$$',
+            'sameAs' => array_values(array_filter([
+                setting('social_instagram'),
+                setting('social_linkedin'),
+                setting('social_github'),
+                setting('social_youtube'),
+            ])),
+            'hasOfferCatalog' => [
+                '@type' => 'OfferCatalog',
+                'name' => 'خدمات DevProfile',
+                'itemListElement' => $services->values()->map(fn ($service, $index) => [
+                    '@type' => 'Offer',
+                    'position' => $index + 1,
+                    'itemOffered' => [
+                        '@type' => 'Service',
+                        'name' => $service->title,
+                        'url' => $service->routeUrl(),
+                    ],
+                ])->all(),
+            ],
+        ];
+
+        foreach ([
+            'email' => setting('site_email'),
+            'telephone' => setting('site_phone'),
+            'address' => setting('site_address')
+                ? ['@type' => 'PostalAddress', 'streetAddress' => setting('site_address'), 'addressCountry' => 'IR']
+                : null,
+        ] as $key => $value) {
+            if (filled($value)) {
+                $organizationSchema[$key] = $value;
+            }
+        }
+
+        $websiteSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebSite',
+            '@id' => $siteUrl . '#website',
+            'url' => $siteUrl,
+            'name' => 'DevProfile',
+            'alternateName' => 'devprofile',
+            'inLanguage' => 'fa-IR',
+            'publisher' => ['@id' => $siteUrl . '#organization'],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($organizationSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+    <script type="application/ld+json">{!! json_encode($websiteSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
 @endsection

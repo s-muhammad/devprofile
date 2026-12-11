@@ -27,20 +27,47 @@
 <html lang="fa" dir="rtl">
 <head>
     @php
-        $canonicalUrl = isset($blog) ? $blog->routeUrl() : url()->current();
+        $canonicalUrl = trim($__env->yieldContent('canonical', url()->current()));
+
+        $defaultSeoTitle = $isLanding ? 'DevProfile | طراحی سایت حرفه‌ای، سئو و توسعه وب' : setting('site_title');
+        $defaultSeoDescription = $isLanding
+            ? 'DevProfile با تجربه در طراحی سایت، سئو و توسعه وب، از اولین مشاوره تا پشتیبانی پس از تحویل همراه شماست. برای شروع پروژه همین حالا تماس بگیرید.'
+            : setting('site_description');
+
+        $seoTitle = trim($__env->yieldContent('seo_title', $defaultSeoTitle));
+        $seoDescription = trim($__env->yieldContent('seo_description', $defaultSeoDescription));
+        $seoKeywords = trim($__env->yieldContent('seo_keywords', $isLanding
+            ? 'devprofile, DevProfile, دیو پروفایل, طراحی سایت, سئو, بهینه‌سازی سایت, توسعه وب'
+            : (string) setting('seo_meta_keywords')));
+
+        $ogImagePath = trim($__env->yieldContent('seo_og_image', (string) setting('seo_og_image')));
+        $ogImage = $ogImagePath !== ''
+            ? (preg_match('~^https?://~i', $ogImagePath) ? $ogImagePath : asset($ogImagePath))
+            : ($isLanding ? asset('Hero-Mockup.png') : asset('android-chrome-512x512.png'));
     @endphp
-    <title>{{ $__env->yieldContent('seo_title', $isLanding ? 'DevProfile | طراحی سایت، سئو و توسعه وب' : setting('site_title')) }}</title>
+    <title>{{ $seoTitle }}</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="{{ $__env->yieldContent('seo_description', $isLanding ? 'طراحی سایت، سئو و توسعه وب؛ همراهی واقعی از اولین مشاوره تا بعد از تحویل پروژه.' : setting('site_description')) }}">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="description" content="{{ $seoDescription }}">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="{{ $canonicalUrl }}">
-    <meta property="og:title" content="{{ $__env->yieldContent('seo_title', setting('site_title')) }}">
-    <meta property="og:description" content="{{ $__env->yieldContent('seo_description', setting('site_description')) }}">
+    <meta name="theme-color" content="#4f46e5">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DevProfile">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
-    <meta name="author" content="{{ setting('seo_meta_author') }}">
-    <meta name="keywords" content="{{ setting('seo_meta_keywords') }}">
-    <meta property="og:image" content="{{ setting('seo_og_image') }}">
+    <meta name="author" content="{{ setting('seo_meta_author') ?: 'DevProfile' }}">
+    <meta name="keywords" content="{{ $seoKeywords }}">
+    <meta property="og:image" content="{{ $ogImage }}">
+    <meta property="og:image:alt" content="{{ $seoTitle }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDescription }}">
+    <meta name="twitter:image" content="{{ $ogImage }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
